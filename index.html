@@ -1237,7 +1237,7 @@ const CONFIG = {
   logo: 'logo.png',                    // logo pequeño de arriba
   latestReleaseUrl: 'https://www.youtube.com/watch?v=aqqo3KeuUYE',   // a dónde lleva [LATEST RELEASE]
   formLogo: 'logo-ctv-mark.png',      // logo de la parte superior del registro (CTV sin texto)
-  loadingVideo: 'videos/loading.mp4',  // video que se muestra mientras carga un canal
+  loadingVideo: '',                    // video mientras carga un canal (vacío: no hay archivo, se usa la estática)
   registerEndpoint: '',                // ya no se usa: el registro va por carisma-registro.js
   privacyUrl: '#',                     // (el aviso de privacidad se muestra dentro de la tele; ver PRIVACY)
 };
@@ -1275,7 +1275,7 @@ const LINKS = {
 };
 // page = sección del menú (canales 1 a 4) · out = canal con [CARISMA OUT] (sin contenido)
 const CHANNELS = [
-  { name: 'CANAL 00', src: 'videos/ch00.mp4', unlockLink: null, audio: 'audio/encendido.m4a', noWatch: true, hideStatus: true },   // inicio: links a las secciones
+  { name: 'CANAL 00', src: '', unlockLink: null, audio: 'audio/encendido.m4a', noWatch: true, hideStatus: true },   // inicio: links a las secciones
   { name: 'CANAL 01', src: null, page: 'album', action: 'album', hideStatus: true },   // PLAY → ffm.to (con registro)
   { name: 'CANAL 02', src: null, page: 'member', action: 'join', hideStatus: true },   // PLAY → cuestionario de registro
   { name: 'CANAL 03', src: null, page: 'socials', hideStatus: true },
@@ -1848,7 +1848,7 @@ document.querySelectorAll('#logo, #formLogo').forEach(img => {
 
 
 loader.addEventListener('error', () => { loaderOk = false; loader.classList.remove('show'); });
-loader.src = CONFIG.loadingVideo;
+if (CONFIG.loadingVideo) loader.src = CONFIG.loadingVideo; else loaderOk = false;   // sin archivo: no lo pide (evita un 404)
 
 function setStatic(v, mode = watching ? 'watch' : 'normal') {
   Static.setMode(mode === 'gray' ? 'normal' : mode);
