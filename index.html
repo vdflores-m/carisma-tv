@@ -259,7 +259,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 /* ---------- fondo con señal (canales 0 a 4): la estática sigue debajo como textura ---------- */
 .sig-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;display:none;pointer-events:none;
   background:
-    radial-gradient(85% 50% at 50% 36%,rgba(26,52,120,.55),rgba(10,20,56,.72) 55%,rgba(3,5,14,.88) 100%)}
+    radial-gradient(85% 50% at 50% 50%,rgba(26,52,120,.55),rgba(10,20,56,.72) 55%,rgba(3,5,14,.88) 100%)}
 #pattern.signal .sig-bg{display:block}
 #pattern.wait .sig-bg{visibility:hidden}
 #pattern.reveal.signal .sig-bg{animation:sigLock 1.1s steps(8,end) var(--sig-delay,0ms) both}
@@ -396,7 +396,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
   content:"";position:absolute;inset:0;border-radius:inherit;
   background:
     radial-gradient(60% 30% at 30% 8%,rgba(255,255,255,.07),transparent 70%),
-    linear-gradient(165deg,rgba(255,255,255,.05) 0%,transparent 35%);
+    linear-gradient(165deg,rgba(255,255,255,.05) 0%,transparent 35%),
+    radial-gradient(60% 30% at 30% 92%,rgba(255,255,255,.09),transparent 70%),   /* mismo reflejo abajo: arriba y abajo simétricos */
+    linear-gradient(15deg,rgba(255,255,255,.065) 0%,transparent 38%);
 }
 
 /* ---------- OSD estilo menú ---------- */
@@ -947,6 +949,10 @@ body:not(.is-watch) .tvkey:active .cap,.tvkey.pressed .cap{
 .term.ask p.ask-need{font-size:19px;color:var(--osd);text-shadow:var(--osd-glow)}   /* la pregunta que responden SÍ / NO */
 .term.ask .term-head{align-items:flex-start;gap:10px}
 .term.ask .term-head .tag.sel{white-space:normal;font-size:20px;line-height:1.1;padding:3px 6px 2px}   /* título largo: en varios renglones */
+/* el título cabe en 2 renglones: en celular un poco más chico, en desktop la caja más ancha */
+.term.ask .term-head .tag.sel{text-wrap:balance}
+body:not(.desk) .term.ask .term-head .tag.sel{font-size:18px}
+.desk .term.ask{max-width:440px}
 .ask-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
 .term.ask .key{width:100%;margin:2px 0 4px;font-size:15px;letter-spacing:.15em}
 /* tecla azul (miembros) */
@@ -985,7 +991,7 @@ body:not(.is-watch) .tvkey:active .cap,.tvkey.pressed .cap{
 }
 
 /* ---------- Registro con el look de la pantalla: fondo azul de señal, campos de línea y botones OSD ---------- */
-#modal{background:radial-gradient(90% 55% at 50% 40%,rgb(36,66,142),rgb(15,30,80) 58%,rgb(5,9,28) 100%)}
+#modal{background:radial-gradient(90% 55% at 50% 50%,rgb(36,66,142),rgb(15,30,80) 58%,rgb(5,9,28) 100%)}
 #modal::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;   /* líneas de barrido */
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
 /* tele vieja: esquinas oscurecidas, barra de luz que baja despacio y ligero parpadeo del fósforo */
@@ -1084,7 +1090,7 @@ src="https://www.facebook.com/tr?id=1225405526404317&ev=PageView&noscript=1"
     <!-- canal 0: saltos rápidos a otros canales -->
     <div class="jumps">
       <button class="tag rel-btn jump title-jump" data-jump="1" aria-label="CARISMA ALBUM"><span class="tt" aria-hidden="true"><span data-i18n="navMembers">MIEMBROS CTV</span><img src="carisma-title.png" alt=""></span></button>
-      <button class="tag rel-btn jump" data-jump="2" >CARISMA OUTTAKES</button>
+      <button class="tag rel-btn jump" data-jump="2" data-i18n="dropName">CARISMA DESCARTES</button>
     </div>
     <!-- secciones (canales 1 a 4) y [CARISMA OUT] (canales 5 a 10): se llenan desde renderSec() -->
     <div class="sec" id="sec"></div>
@@ -1364,7 +1370,7 @@ const I18N = {
     channel: 'CANAL', locked: '[BLOQUEADO]', unlocked: '[DESBLOQUEADO]', unlockBtn: 'DESBLOQUEAR',
     fEmail: '[CORREO]', phName: 'Tu nombre', phEmail: 'tu@correo.com', phPhone: '5512345678', aDial: 'Lada del país', eDial: 'Selecciona la lada', phIg: 'tuusuario', phDialQ: 'Buscar país o clave',
     aExit: 'Salir', aMute: 'Silenciar / activar sonido', aClose: 'Cerrar', aPower: 'Encender', aLang: 'Idioma', aBack: 'Canal anterior', aWatch: 'Reproducir contenido', aNext: 'Canal siguiente',
-    dnp: '[NO PRESIONAR]', searching: '[CONECTANDO...]', noSignal: '[SEÑAL DÉBIL]', promoWatch: 'VER', promoClose: 'CERRAR', latest: 'ÚLTIMO LANZAMIENTO', newUpdate: 'NUEVO LANZAMIENTO', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ÁLBUM', navMembers: 'MIEMBROS CTV', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'HAZTE MIEMBRO', navSocials: 'REDES', secAlbum: '[ÁLBUM]', secGift: '[GIFT]', secMember: '[HAZTE MIEMBRO]', secMemberOk: '[YA ERES MIEMBRO]', dropAvail: '[AVAILABLE]', dropClaim: 'LISTEN', secMembers: '[MIEMBROS]', latestRel: '[LATEST RELEASE]', playHint: 'PRESIONA PLAY PARA ESCUCHAR', secSocials: '[REDES]', outNow: '[OUT NOW]', giftTxt: 'Un regalo exclusivo para los miembros de CARISMA TV.', giftBtn: 'DESCARGAR REGALO', memberTxt: 'Desbloquea contenido exclusivo y los beneficios de miembro de CARISMA TV.', memberBtn: 'UNIRME', memberOkTxt: 'Ya tienes acceso a todo el contenido de CARISMA TV.', welcomeLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link…', welcomeOpenedLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link en otra pestaña.', welcomeSP: 'Bienvenido, eres miembro de CARISMA TV. Te llevamos a Spotify…', welcomeOpenedSP: 'Bienvenido, eres miembro de CARISMA TV. Abrimos Spotify en otra pestaña.', msgEp1Pre: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp1Save: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgEp2Pre: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp2Save: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgSnippet: 'CANCIÓN INÉDITA|Presiona PLAY de nuevo para descargar el adelanto o hacer pre-save del álbum.', welcomeMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', welcomeOpenedMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', snippet: 'ADELANTO', msgMV: 'Clip del Video Oficial|Presiona PLAY de nuevo para guardar la canción o ver el video oficial.', cdD: 'DÍAS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEG', cdDone: '[OUT NOW]',
+    dnp: '[NO PRESIONAR]', searching: '[CONECTANDO...]', noSignal: '[SEÑAL DÉBIL]', promoWatch: 'VER', promoClose: 'CERRAR', latest: 'ÚLTIMO LANZAMIENTO', newUpdate: 'NUEVO LANZAMIENTO', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ÁLBUM', navMembers: 'MIEMBROS CTV', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'HAZTE MIEMBRO', navSocials: 'REDES', secAlbum: '[ÁLBUM]', secGift: '[GIFT]', secMember: '[HAZTE MIEMBRO]', secMemberOk: '[YA ERES MIEMBRO]', dropAvail: '[DISPONIBLE]', dropName: 'CARISMA DESCARTES', dropClaim: 'LISTEN', secMembers: '[MIEMBROS]', latestRel: '[ÚLTIMO LANZAMIENTO]', playHint: 'PRESIONA PLAY PARA ESCUCHAR', secSocials: '[REDES]', outNow: '[OUT NOW]', giftTxt: 'Un regalo exclusivo para los miembros de CARISMA TV.', giftBtn: 'DESCARGAR REGALO', memberTxt: 'Desbloquea contenido exclusivo y los beneficios de miembro de CARISMA TV.', memberBtn: 'UNIRME', memberOkTxt: 'Ya tienes acceso a todo el contenido de CARISMA TV.', welcomeLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link…', welcomeOpenedLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link en otra pestaña.', welcomeSP: 'Bienvenido, eres miembro de CARISMA TV. Te llevamos a Spotify…', welcomeOpenedSP: 'Bienvenido, eres miembro de CARISMA TV. Abrimos Spotify en otra pestaña.', msgEp1Pre: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp1Save: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgEp2Pre: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp2Save: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgSnippet: 'CANCIÓN INÉDITA|Presiona PLAY de nuevo para descargar el adelanto o hacer pre-save del álbum.', welcomeMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', welcomeOpenedMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', snippet: 'ADELANTO', msgMV: 'Clip del Video Oficial|Presiona PLAY de nuevo para guardar la canción o ver el video oficial.', cdD: 'DÍAS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEG', cdDone: '[OUT NOW]',
     encoded: '[SINTONIZANDO]', decoding: '[DESCIFRANDO...]', unlockedToast: '[DESBLOQUEADO]', soon: '[PRÓXIMAMENTE]', hintYT: 'Vuelve a presionar "PLAY" para ver el video completo en YouTube.', welcome: 'Bienvenido, eres miembro de CARISMA TV.', welcomeYT: 'Bienvenido, eres miembro de CARISMA TV. Te llevamos a YouTube…', welcomeOpened: 'Bienvenido, eres miembro de CARISMA TV. Abrimos YouTube en otra pestaña.', promoFull: 'Presiona "PLAY" de nuevo para ver el video completo en YouTube.', promoLocked: 'Contenido bloqueado. Presiona "PLAY" de nuevo para desbloquear el video y el nombre del [TRACK].',
     formTitle: '[HAZTE MIEMBRO]', askTitle: '[PARA DESBLOQUEAR ESTE CONTENIDO NECESITAS SER MIEMBRO DE CARISMA TV]', askNeed: '¿Ya eres miembro?', askYes: 'SÍ', askNo: 'NO', memberTitle: '[YA SOY MIEMBRO]', formIntro: 'El acceso a CARISMA TV es exclusivo para miembros. Completa tu registro para entrar.',
     fName: '[NOMBRE]', fPhone: '[TELÉFONO]', fCountry: '[PAÍS]', fState: '[ESTADO]', pick: 'Selecciona', pickCountryFirst: 'Elige país', writeState: 'Escribe tu estado',
@@ -1380,7 +1386,7 @@ const I18N = {
     channel: 'CHANNEL', locked: '[LOCKED]', unlocked: '[UNLOCKED]', unlockBtn: 'UNLOCK',
     fEmail: '[EMAIL]', phName: 'Your name', phEmail: 'you@email.com', phPhone: '5551234567', aDial: 'Country code', eDial: 'Select a country code', phIg: 'yourhandle', phDialQ: 'Search country or code',
     aExit: 'Exit', aMute: 'Mute / unmute', aClose: 'Close', aPower: 'Power', aLang: 'Language', aBack: 'Previous channel', aWatch: 'Play content', aNext: 'Next channel',
-    dnp: '[DO NOT PRESS]', searching: '[CONNECTING...]', noSignal: '[WEAK SIGNAL]', promoWatch: 'WATCH', promoClose: 'CLOSE', latest: 'LATEST RELEASE', newUpdate: 'NEW RELEASE', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ALBUM', navMembers: 'CTV MEMBERS', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'BECOME A MEMBER', navSocials: 'SOCIALS', secAlbum: '[ALBUM]', secGift: '[GIFT]', secMember: '[BECOME A MEMBER]', secMemberOk: '[YOU ARE A MEMBER]', dropAvail: '[AVAILABLE]', dropClaim: 'LISTEN', secMembers: '[MEMBERS]', latestRel: '[LATEST RELEASE]', playHint: 'PRESS PLAY TO LISTEN', secSocials: '[SOCIALS]', outNow: '[OUT NOW]', giftTxt: 'An exclusive gift for CARISMA TV members.', giftBtn: 'DOWNLOAD GIFT', memberTxt: 'Unlock exclusive content and all CARISMA TV member benefits.', memberBtn: 'JOIN', memberOkTxt: 'You already have access to all CARISMA TV content.', welcomeLink: 'Welcome, you are a CARISMA TV member. Opening the link…', welcomeOpenedLink: 'Welcome, you are a CARISMA TV member. The link opened in a new tab.', welcomeSP: 'Welcome, you are a CARISMA TV member. Taking you to Spotify…', welcomeOpenedSP: 'Welcome, you are a CARISMA TV member. Spotify opened in a new tab.', msgEp1Pre: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to pre-save song or watch full content.', msgEp1Save: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to save song or watch full content.', msgEp2Pre: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to pre-save song or watch full content.', msgEp2Save: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to save song or watch full content.', msgSnippet: 'UNRELEASED SONG|Press PLAY again to download the preview or pre-save the album.', welcomeMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', welcomeOpenedMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', snippet: 'PREVIEW', msgMV: 'Clip from Official Video|Press PLAY again to save song or watch the official video.', cdD: 'DAYS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEC', cdDone: '[OUT NOW]',
+    dnp: '[DO NOT PRESS]', searching: '[CONNECTING...]', noSignal: '[WEAK SIGNAL]', promoWatch: 'WATCH', promoClose: 'CLOSE', latest: 'LATEST RELEASE', newUpdate: 'NEW RELEASE', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ALBUM', navMembers: 'CTV MEMBERS', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'BECOME A MEMBER', navSocials: 'SOCIALS', secAlbum: '[ALBUM]', secGift: '[GIFT]', secMember: '[BECOME A MEMBER]', secMemberOk: '[YOU ARE A MEMBER]', dropAvail: '[AVAILABLE]', dropName: 'CARISMA OUTTAKES', dropClaim: 'LISTEN', secMembers: '[MEMBERS]', latestRel: '[LATEST RELEASE]', playHint: 'PRESS PLAY TO LISTEN', secSocials: '[SOCIALS]', outNow: '[OUT NOW]', giftTxt: 'An exclusive gift for CARISMA TV members.', giftBtn: 'DOWNLOAD GIFT', memberTxt: 'Unlock exclusive content and all CARISMA TV member benefits.', memberBtn: 'JOIN', memberOkTxt: 'You already have access to all CARISMA TV content.', welcomeLink: 'Welcome, you are a CARISMA TV member. Opening the link…', welcomeOpenedLink: 'Welcome, you are a CARISMA TV member. The link opened in a new tab.', welcomeSP: 'Welcome, you are a CARISMA TV member. Taking you to Spotify…', welcomeOpenedSP: 'Welcome, you are a CARISMA TV member. Spotify opened in a new tab.', msgEp1Pre: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to pre-save song or watch full content.', msgEp1Save: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to save song or watch full content.', msgEp2Pre: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to pre-save song or watch full content.', msgEp2Save: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to save song or watch full content.', msgSnippet: 'UNRELEASED SONG|Press PLAY again to download the preview or pre-save the album.', welcomeMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', welcomeOpenedMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', snippet: 'PREVIEW', msgMV: 'Clip from Official Video|Press PLAY again to save song or watch the official video.', cdD: 'DAYS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEC', cdDone: '[OUT NOW]',
     encoded: '[TUNING IN]', decoding: '[DECODING...]', unlockedToast: '[UNLOCKED]', soon: '[COMING SOON]', hintYT: 'Press "PLAY" again to see the full video on YouTube.', welcome: 'Welcome, you are a CARISMA TV member.', welcomeYT: 'Welcome, you are a CARISMA TV member. Taking you to YouTube…', welcomeOpened: 'Welcome, you are a CARISMA TV member. YouTube opened in a new tab.', promoFull: 'Press "PLAY" again to see the full video on YouTube.', promoLocked: 'Locked content. Press "PLAY" again to unlock the video and the [TRACK] name.',
     formTitle: '[BECOME A MEMBER]', askTitle: '[TO UNLOCK THIS CONTENT YOU NEED TO BE A CARISMA TV MEMBER]', askNeed: 'Already a member?', askYes: 'YES', askNo: 'NO', memberTitle: "[I'M A MEMBER]", formIntro: 'Access to CARISMA TV is for members only. Complete your registration to enter.',
     fName: '[NAME]', fPhone: '[PHONE]', fCountry: '[COUNTRY]', fState: '[STATE]', pick: 'Select', pickCountryFirst: 'Pick country', writeState: 'Type your state',
@@ -1870,6 +1876,7 @@ function setLang(l) {
   lang = l; store.set('tv.lang', l); applyLang();
   if (typeof fillDials === 'function') { fillCountries(); fillStates(); fillDials(); }
   if (on) updateOSD();
+  if (on && CHANNELS[cur].page) renderSec();   // textos del canal (ÚLTIMO LANZAMIENTO, DISPONIBLE…) en el idioma nuevo
   Snd.init(); Snd.slide();
 }
 applyLang();
@@ -2039,7 +2046,7 @@ function renderSec() {
   if (pg === 'member') {   // 1. [MIEMBROS] · 2. cuervo · 3. [AVAILABLE] + nombre (amarillo) · 4. [CLAIM]
     const head = `<span class="tag ok">${t('secMembers')}</span>`;
     const ann = `<div class="drop"><span class="drop-tag">${t('dropAvail')}</span></div>`;
-    const name = `<div class="drop"><span class="drop-name">${DROP.name}</span></div>`;
+    const name = `<div class="drop"><span class="drop-name">${t('dropName')}</span></div>`;
     const hint = `<span class="play-hint">${t('playHint')}</span>`;   // PLAY abre la invitación de Untitled
     secEl.innerHTML = `<div class="drop-id">${head + CROW}</div><div class="drop-block">${ann + name + hint}</div>`;   // dos bloques como el canal 1: imagen · textos   // tres bloques separados por aire: identidad · drop · reenviar
   }
@@ -2793,12 +2800,4 @@ bootDirect();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { video.pause(); Static.stop(); Snd.ctx?.suspend(); }
   else {
-    if (soundOn) Snd.ctx?.resume();   // si estaba silenciado, sigue en silencio
-    if (staticLayer.classList.contains('on')) Static.start();
-    if (on && !inIntro && !loading && pattern.hidden) video.play().catch(() => {});
-  }
-});
-
-</script>
-</body>
-</html>
+    if (soundOn) Snd.ctx?.resume();   // si est
