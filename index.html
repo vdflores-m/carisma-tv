@@ -297,13 +297,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .drop-name{font-size:30px;line-height:.95;letter-spacing:.05em;color:#ffe14d;   /* protagonista: amarillo del anuncio con brillo de foco */
   text-shadow:0 0 2px rgba(255,240,150,.9),0 0 8px rgba(255,210,40,.6),0 0 18px rgba(255,190,0,.3);animation:titleFoco 4s steps(1) infinite}
 .drop-id>.tag:not(.rel-btn){font-size:26px}
-.drop-closed .drop-tag{animation:none}
-.drop-closed .drop-name{opacity:.45;text-decoration:line-through;text-decoration-thickness:2px}
 .sec-member{gap:30px!important}   /* aire entre bloques */
 .play-hint{margin-top:4px;font-size:16px;line-height:1;letter-spacing:.06em;color:var(--osd);text-shadow:var(--osd-glow)}   /* canal 1: indicación debajo de [LATEST RELEASE] */
 .drop-id{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 .drop-block{display:flex;flex-direction:column;align-items:center;gap:8px}
-.sec .drop-resend{margin-top:0}
+.drop-act{display:flex;flex-direction:column;align-items:center;gap:12px}
 .sec .crow{animation:crowGlitch 8s steps(1) infinite}   /* glitch: cortes horizontales y desfase, en escala de grises */
 @keyframes crowGlitch{   /* blanco y negro + contornos gris claro/oscuro desfasados */
   0%,28.8%,32%,68.8%,72%,100%{transform:none;clip-path:inset(0 -20% 0 -20%);filter:none}
@@ -537,6 +535,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 /* módulo de canales: aparece al encender, se oculta en WATCH */
 #controls{opacity:0;transform:translateY(6px);pointer-events:none}
 .is-on #controls{opacity:1;transform:none;pointer-events:auto;transition-delay:.9s}
+.gate #askClose,.gate #btnClose{display:none}   /* registro obligatorio para entrar: sin [X] (sin ocupar espacio, así el título queda centrado) */
+/* durante el registro de entrada: el panel muestra sólo el switch ESP / EN (sin el botón de encender); las teclas de canal salen al entrar */
+.is-on.gate #power{opacity:1;transform:none;pointer-events:auto;transition-delay:0s}
+.gate #power>.kcol{visibility:hidden}
+.gate .lang.corner-l{left:50%}   /* switch de idioma centrado en el panel */
+.is-on.gate #controls{opacity:0;transform:translateY(6px);pointer-events:none;transition-delay:0s}
+.boot #controls,.boot #power,.boot #osd,.boot #chdots,.boot #btnMute,.boot #status{transition:none!important}   /* al abrir ya encendida: sin animación de encendido */
 /* en WATCH las teclas siguen ahí pero inhabilitadas: más oscuras y sin hundirse */
 #controls .tvkey,#controls .klabel{transition:filter .25s,opacity .25s}
 .is-watch #btnWatch{filter:brightness(.62) saturate(.55);cursor:not-allowed}   /* en PLAY sólo PLAY queda inhabilitada */
@@ -900,6 +905,13 @@ body:not(.is-watch) .tvkey:active .cap,.tvkey.pressed .cap{
 #modal{overscroll-behavior:contain;padding:16px 12px 18px}   /* margen para no tocar el borde ni el panel */
 .term{gap:6px;padding:10px 14px 8px}
 .form-logo .f-wrap,.form-logo img{height:22px}
+.term .form-logo{margin-bottom:8px}   /* más aire bajo el CTV */
+.term:not(.verify):not(.ask) > .form-logo{margin-bottom:11px}   /* mismo aire bajo el CTV que en las otras pantallas del registro */
+/* registro de no miembros: más aire entre bloques (título · texto · campos · aviso · botón) */
+.term:not(.verify):not(.ask){gap:9px}
+.term:not(.verify):not(.ask) > p.reg-only{margin-bottom:6px}
+.term:not(.verify):not(.ask) > .chk{margin-top:4px}
+.term:not(.verify):not(.ask) > .key{margin-top:8px}
 .term-head .tag{font-size:23px}
 .term p{font-size:15px;line-height:1.05}
 .term label > span:first-child,.term .lbl > span:first-child{font-size:16px}
@@ -1004,7 +1016,12 @@ body:not(.is-watch) .tvkey:active .cap,.tvkey.pressed .cap{
 .term .key.blue{background:#0436e0;color:#e6fbff;box-shadow:0 0 2px rgba(60,120,255,.9),0 0 10px rgba(10,60,230,.6),0 0 26px rgba(10,60,230,.35)}
 .term .key.blue > span{text-shadow:0 0 4px rgba(112,232,241,.7)}
 .term .key.blue:hover,.term .key.blue:focus-visible{background:#2a5cff}
-.term.verify .key{min-width:160px;font-size:22px}
+/* botones del registro proporcionales a los campos: mismo alto y letra en todas las pantallas */
+.term .key,.term.verify .key,.term.ask .key{height:34px;font-size:17px;letter-spacing:.1em;padding:0 16px}
+.term .key,.term.verify .key{width:auto;min-width:120px;align-self:center}
+.ask-btns{grid-template-columns:repeat(2,120px);justify-content:center}
+.term.ask .term-head{justify-content:center}
+.term.ask .term-head .tag,.term.ask .ask-need{text-align:center}   /* pantalla de entrada: todo al centro, alineado con los botones */
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -1053,7 +1070,7 @@ src="https://www.facebook.com/tr?id=1225405526404317&ev=PageView&noscript=1"
     <!-- canal 0: saltos rápidos a otros canales -->
     <div class="jumps">
       <button class="tag rel-btn jump title-jump" data-jump="1" aria-label="CARISMA ALBUM"><span class="tt" aria-hidden="true"><span data-i18n="navMembers">MIEMBROS CTV</span><img src="carisma-title.png" alt=""></span></button>
-      <button class="tag rel-btn jump" data-jump="2" data-i18n="navMember">HAZTE MIEMBRO</button>
+      <button class="tag rel-btn jump" data-jump="2" >CARISMA OUTTAKES</button>
     </div>
     <!-- secciones (canales 1 a 4) y [CARISMA OUT] (canales 5 a 10): se llenan desde renderSec() -->
     <div class="sec" id="sec"></div>
@@ -1121,7 +1138,7 @@ src="https://www.facebook.com/tr?id=1225405526404317&ev=PageView&noscript=1"
     <!-- aviso de privacidad: sólo se abre desde el link del formulario -->
     <!-- paso 1: ¿ya eres miembro? (SÍ → verificar, NO → registro) -->
     <div class="term ask" id="askBox" hidden>
-      <div class="form-logo"><img src="logo-ctv-mark.png" alt="CTV"></div>
+      <div class="form-logo"><div class="f-wrap"><img src="logo-ctv-mark.png" alt="CTV"><canvas class="f-glow" id="askGlow"></canvas></div></div>
       <div class="term-head">
         <span class="tag sel" data-i18n="askTitle">[PARA DESBLOQUEAR ESTE CONTENIDO NECESITAS SER MIEMBRO DE CARISMA TV]</span>
         <button type="button" class="tag" id="askClose" aria-label="Cerrar" data-i18n-aria="aClose">[X]</button>
@@ -1145,7 +1162,7 @@ src="https://www.facebook.com/tr?id=1225405526404317&ev=PageView&noscript=1"
         <span class="tag sel" data-i18n="formTitle">[HAZTE MIEMBRO]</span>
         <button type="button" class="tag" id="btnClose" aria-label="Cerrar" data-i18n-aria="aClose">[X]</button>
       </div>
-      <p class="reg-only" data-i18n="formIntro">Sé parte de CARISMA TV para desbloquear los canales y tener acceso a todos los beneficios de miembros.</p>
+      <p class="reg-only" data-i18n="formIntro">El acceso a CARISMA TV es exclusivo para miembros. Completa tu registro para entrar.</p>
       <label class="reg-only"><span data-i18n="fName">[NOMBRE]</span><input name="name" autocomplete="name" data-i18n-ph="phName" required></label>
       <label class="reg-only"><span data-i18n="fEmail">[CORREO]</span><input name="email" type="email" inputmode="email" autocomplete="email" data-i18n-ph="phEmail" required></label>
       <div class="row2 reg-only">
@@ -1264,20 +1281,18 @@ const ALBUM_URL = 'https://open.spotify.com/album/0AAfjNV5Nf9ATaMKXR5fQt?si=daf4
 // Links externos de las secciones (todos piden registro antes de salir de la web). '' = pendiente.
 // Drop para miembros: le llega automático por correo a todos los miembros (y a quien se registre mientras esté abierto).
 // El link del drop vive solo en el script de Google, nunca aquí.
-const DROP = { name: 'CARISMA OUTTAKES', start: '2026-12-07T12:00:00-06:00', hours: 48 };   // FECHA DE PRUEBA: cambiar por la real
-const dropTimes = () => { const a = Date.parse(DROP.start); return [a, a + DROP.hours * 3600e3]; };
-const dropState = () => { const [a, b] = dropTimes(), n = Date.now(); return n < a ? 'soon' : n < b ? 'open' : 'closed'; };
+const DROP = { name: 'CARISMA OUTTAKES', url: 'https://untitled.stream/library/project/LrkT1zluf8FJq8HPW0hTx' };   // drop disponible para miembros (sin fecha de caducidad)
 const LINKS = {
   album:   [{ name: 'SPOTIFY', url: ALBUM_URL }, { name: 'APPLE MUSIC', url: '' }, { name: 'YOUTUBE MUSIC', url: '' }],
   ffm:     'https://ffm.to/carisma-zulia',                 // PLAY del canal 1 (álbum)
   gift:    { url: '' },                                   // PENDIENTE: link del regalo
-  socials: [{ name: 'INSTAGRAM', url: 'https://www.instagram.com/queridozulia' }, { name: 'YOUTUBE', url: 'https://www.youtube.com/@queridozulia' }, { name: 'SPOTIFY', url: 'https://open.spotify.com/artist/5m5MnSiB5nnLBZCU8Gcggp' }],
+  socials: [{ name: 'YOUTUBE', url: 'https://www.youtube.com/@queridozulia' }, { name: 'TIKTOK', url: 'https://www.tiktok.com/@papizulia' }, { name: 'SPOTIFY', url: 'https://open.spotify.com/artist/5m5MnSiB5nnLBZCU8Gcggp' }, { name: 'INSTAGRAM', url: 'https://www.instagram.com/queridozulia' }],
 };
 // page = sección del menú (canales 1 a 4) · out = canal con [CARISMA OUT] (sin contenido)
 const CHANNELS = [
   { name: 'CANAL 00', src: '', unlockLink: null, audio: 'audio/encendido.m4a', noWatch: true, hideStatus: true },   // inicio: links a las secciones
-  { name: 'CANAL 01', src: null, page: 'album', action: 'album', hideStatus: true },   // PLAY → ffm.to (con registro)
-  { name: 'CANAL 02', src: null, page: 'member', action: 'join', hideStatus: true },   // PLAY → cuestionario de registro
+  { name: 'CANAL 01', src: null, page: 'album', action: 'album', hideStatus: true },   // PLAY → ffm.to
+  { name: 'CANAL 02', src: null, page: 'member', action: 'claim', hideStatus: true },   // PLAY → CLAIM (invitación de Untitled)
   { name: 'CANAL 03', src: null, page: 'socials', hideStatus: true },
 ];
 
@@ -1330,9 +1345,9 @@ const I18N = {
     channel: 'CANAL', locked: '[BLOQUEADO]', unlocked: '[DESBLOQUEADO]', unlockBtn: 'DESBLOQUEAR',
     fEmail: '[CORREO]', phName: 'Tu nombre', phEmail: 'tu@correo.com', phPhone: '5512345678', aDial: 'Lada del país', eDial: 'Selecciona la lada', phIg: 'tuusuario', phDialQ: 'Buscar país o clave',
     aExit: 'Salir', aMute: 'Silenciar / activar sonido', aClose: 'Cerrar', aPower: 'Encender', aLang: 'Idioma', aBack: 'Canal anterior', aWatch: 'Reproducir contenido', aNext: 'Canal siguiente',
-    dnp: '[NO PRESIONAR]', searching: '[CONECTANDO...]', noSignal: '[SEÑAL DÉBIL]', promoWatch: 'VER', promoClose: 'CERRAR', latest: 'ÚLTIMO LANZAMIENTO', newUpdate: 'NUEVO LANZAMIENTO', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ÁLBUM', navMembers: 'MIEMBROS CTV', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'HAZTE MIEMBRO', navSocials: 'REDES', secAlbum: '[ÁLBUM]', secGift: '[GIFT]', secMember: '[HAZTE MIEMBRO]', secMemberOk: '[YA ERES MIEMBRO]', dropNew: '[NEW DROP]', latestRel: '[LATEST RELEASE]', playHint: 'PRESIONA PLAY PARA ESCUCHAR', dropSoon: '[PRÓXIMO DROP]', dropExpired: '[EXPIRADO]', dropResend: 'Reenviar a mi correo', secSocials: '[REDES]', outNow: '[OUT NOW]', giftTxt: 'Un regalo exclusivo para los miembros de CARISMA TV.', giftBtn: 'DESCARGAR REGALO', memberTxt: 'Desbloquea contenido exclusivo y los beneficios de miembro de CARISMA TV.', memberBtn: 'UNIRME', memberOkTxt: 'Ya tienes acceso a todo el contenido de CARISMA TV.', welcomeLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link…', welcomeOpenedLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link en otra pestaña.', welcomeSP: 'Bienvenido, eres miembro de CARISMA TV. Te llevamos a Spotify…', welcomeOpenedSP: 'Bienvenido, eres miembro de CARISMA TV. Abrimos Spotify en otra pestaña.', msgEp1Pre: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp1Save: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgEp2Pre: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp2Save: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgSnippet: 'CANCIÓN INÉDITA|Presiona PLAY de nuevo para descargar el adelanto o hacer pre-save del álbum.', welcomeMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', welcomeOpenedMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', snippet: 'ADELANTO', msgMV: 'Clip del Video Oficial|Presiona PLAY de nuevo para guardar la canción o ver el video oficial.', cdD: 'DÍAS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEG', cdDone: '[OUT NOW]',
+    dnp: '[NO PRESIONAR]', searching: '[CONECTANDO...]', noSignal: '[SEÑAL DÉBIL]', promoWatch: 'VER', promoClose: 'CERRAR', latest: 'ÚLTIMO LANZAMIENTO', newUpdate: 'NUEVO LANZAMIENTO', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ÁLBUM', navMembers: 'MIEMBROS CTV', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'HAZTE MIEMBRO', navSocials: 'REDES', secAlbum: '[ÁLBUM]', secGift: '[GIFT]', secMember: '[HAZTE MIEMBRO]', secMemberOk: '[YA ERES MIEMBRO]', dropAvail: '[AVAILABLE]', dropClaim: 'LISTEN', secMembers: '[MIEMBROS]', latestRel: '[LATEST RELEASE]', playHint: 'PRESIONA PLAY PARA ESCUCHAR', secSocials: '[REDES]', outNow: '[OUT NOW]', giftTxt: 'Un regalo exclusivo para los miembros de CARISMA TV.', giftBtn: 'DESCARGAR REGALO', memberTxt: 'Desbloquea contenido exclusivo y los beneficios de miembro de CARISMA TV.', memberBtn: 'UNIRME', memberOkTxt: 'Ya tienes acceso a todo el contenido de CARISMA TV.', welcomeLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link…', welcomeOpenedLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link en otra pestaña.', welcomeSP: 'Bienvenido, eres miembro de CARISMA TV. Te llevamos a Spotify…', welcomeOpenedSP: 'Bienvenido, eres miembro de CARISMA TV. Abrimos Spotify en otra pestaña.', msgEp1Pre: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp1Save: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgEp2Pre: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp2Save: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgSnippet: 'CANCIÓN INÉDITA|Presiona PLAY de nuevo para descargar el adelanto o hacer pre-save del álbum.', welcomeMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', welcomeOpenedMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', snippet: 'ADELANTO', msgMV: 'Clip del Video Oficial|Presiona PLAY de nuevo para guardar la canción o ver el video oficial.', cdD: 'DÍAS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEG', cdDone: '[OUT NOW]',
     encoded: '[SINTONIZANDO]', decoding: '[DESCIFRANDO...]', unlockedToast: '[DESBLOQUEADO]', soon: '[PRÓXIMAMENTE]', hintYT: 'Vuelve a presionar "PLAY" para ver el video completo en YouTube.', welcome: 'Bienvenido, eres miembro de CARISMA TV.', welcomeYT: 'Bienvenido, eres miembro de CARISMA TV. Te llevamos a YouTube…', welcomeOpened: 'Bienvenido, eres miembro de CARISMA TV. Abrimos YouTube en otra pestaña.', promoFull: 'Presiona "PLAY" de nuevo para ver el video completo en YouTube.', promoLocked: 'Contenido bloqueado. Presiona "PLAY" de nuevo para desbloquear el video y el nombre del [TRACK].',
-    formTitle: '[HAZTE MIEMBRO]', askTitle: '[PARA DESBLOQUEAR ESTE CONTENIDO NECESITAS SER MIEMBRO DE CARISMA TV]', askNeed: '¿Ya eres miembro?', askYes: 'SÍ', askNo: 'NO', memberTitle: '[YA SOY MIEMBRO]', formIntro: 'Sé parte de CARISMA TV para desbloquear los canales y tener acceso a todos los beneficios de miembros.',
+    formTitle: '[HAZTE MIEMBRO]', askTitle: '[PARA DESBLOQUEAR ESTE CONTENIDO NECESITAS SER MIEMBRO DE CARISMA TV]', askNeed: '¿Ya eres miembro?', askYes: 'SÍ', askNo: 'NO', memberTitle: '[YA SOY MIEMBRO]', formIntro: 'El acceso a CARISMA TV es exclusivo para miembros. Completa tu registro para entrar.',
     fName: '[NOMBRE]', fPhone: '[TELÉFONO]', fCountry: '[PAÍS]', fState: '[ESTADO]', pick: 'Selecciona', pickCountryFirst: 'Elige país', writeState: 'Escribe tu estado',
     consentTxt: 'Acepto recibir mensajes de Zulia por correo y SMS', consentLink: 'Aviso de privacidad', privTitle: '[AVISO DE PRIVACIDAD]',
     haveAccount: 'Ya soy miembro', backToReg: 'Quiero registrarme', verifyIntro: 'Escribe el correo o teléfono con el que te registraste.', fContact: '[CONTACTO]', phContact: 'correo o teléfono', verifyBtn: 'VERIFICAR', verifying: 'VERIFICANDO...',
@@ -1346,9 +1361,9 @@ const I18N = {
     channel: 'CHANNEL', locked: '[LOCKED]', unlocked: '[UNLOCKED]', unlockBtn: 'UNLOCK',
     fEmail: '[EMAIL]', phName: 'Your name', phEmail: 'you@email.com', phPhone: '5551234567', aDial: 'Country code', eDial: 'Select a country code', phIg: 'yourhandle', phDialQ: 'Search country or code',
     aExit: 'Exit', aMute: 'Mute / unmute', aClose: 'Close', aPower: 'Power', aLang: 'Language', aBack: 'Previous channel', aWatch: 'Play content', aNext: 'Next channel',
-    dnp: '[DO NOT PRESS]', searching: '[CONNECTING...]', noSignal: '[WEAK SIGNAL]', promoWatch: 'WATCH', promoClose: 'CLOSE', latest: 'LATEST RELEASE', newUpdate: 'NEW RELEASE', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ALBUM', navMembers: 'CTV MEMBERS', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'BECOME A MEMBER', navSocials: 'SOCIALS', secAlbum: '[ALBUM]', secGift: '[GIFT]', secMember: '[BECOME A MEMBER]', secMemberOk: '[YOU ARE A MEMBER]', dropNew: '[NEW DROP]', latestRel: '[LATEST RELEASE]', playHint: 'PRESS PLAY TO LISTEN', dropSoon: '[NEXT DROP]', dropExpired: '[EXPIRED]', dropResend: 'Resend to my email', secSocials: '[SOCIALS]', outNow: '[OUT NOW]', giftTxt: 'An exclusive gift for CARISMA TV members.', giftBtn: 'DOWNLOAD GIFT', memberTxt: 'Unlock exclusive content and all CARISMA TV member benefits.', memberBtn: 'JOIN', memberOkTxt: 'You already have access to all CARISMA TV content.', welcomeLink: 'Welcome, you are a CARISMA TV member. Opening the link…', welcomeOpenedLink: 'Welcome, you are a CARISMA TV member. The link opened in a new tab.', welcomeSP: 'Welcome, you are a CARISMA TV member. Taking you to Spotify…', welcomeOpenedSP: 'Welcome, you are a CARISMA TV member. Spotify opened in a new tab.', msgEp1Pre: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to pre-save song or watch full content.', msgEp1Save: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to save song or watch full content.', msgEp2Pre: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to pre-save song or watch full content.', msgEp2Save: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to save song or watch full content.', msgSnippet: 'UNRELEASED SONG|Press PLAY again to download the preview or pre-save the album.', welcomeMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', welcomeOpenedMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', snippet: 'PREVIEW', msgMV: 'Clip from Official Video|Press PLAY again to save song or watch the official video.', cdD: 'DAYS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEC', cdDone: '[OUT NOW]',
+    dnp: '[DO NOT PRESS]', searching: '[CONNECTING...]', noSignal: '[WEAK SIGNAL]', promoWatch: 'WATCH', promoClose: 'CLOSE', latest: 'LATEST RELEASE', newUpdate: 'NEW RELEASE', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ALBUM', navMembers: 'CTV MEMBERS', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'BECOME A MEMBER', navSocials: 'SOCIALS', secAlbum: '[ALBUM]', secGift: '[GIFT]', secMember: '[BECOME A MEMBER]', secMemberOk: '[YOU ARE A MEMBER]', dropAvail: '[AVAILABLE]', dropClaim: 'LISTEN', secMembers: '[MEMBERS]', latestRel: '[LATEST RELEASE]', playHint: 'PRESS PLAY TO LISTEN', secSocials: '[SOCIALS]', outNow: '[OUT NOW]', giftTxt: 'An exclusive gift for CARISMA TV members.', giftBtn: 'DOWNLOAD GIFT', memberTxt: 'Unlock exclusive content and all CARISMA TV member benefits.', memberBtn: 'JOIN', memberOkTxt: 'You already have access to all CARISMA TV content.', welcomeLink: 'Welcome, you are a CARISMA TV member. Opening the link…', welcomeOpenedLink: 'Welcome, you are a CARISMA TV member. The link opened in a new tab.', welcomeSP: 'Welcome, you are a CARISMA TV member. Taking you to Spotify…', welcomeOpenedSP: 'Welcome, you are a CARISMA TV member. Spotify opened in a new tab.', msgEp1Pre: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to pre-save song or watch full content.', msgEp1Save: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to save song or watch full content.', msgEp2Pre: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to pre-save song or watch full content.', msgEp2Save: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to save song or watch full content.', msgSnippet: 'UNRELEASED SONG|Press PLAY again to download the preview or pre-save the album.', welcomeMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', welcomeOpenedMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', snippet: 'PREVIEW', msgMV: 'Clip from Official Video|Press PLAY again to save song or watch the official video.', cdD: 'DAYS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEC', cdDone: '[OUT NOW]',
     encoded: '[TUNING IN]', decoding: '[DECODING...]', unlockedToast: '[UNLOCKED]', soon: '[COMING SOON]', hintYT: 'Press "PLAY" again to see the full video on YouTube.', welcome: 'Welcome, you are a CARISMA TV member.', welcomeYT: 'Welcome, you are a CARISMA TV member. Taking you to YouTube…', welcomeOpened: 'Welcome, you are a CARISMA TV member. YouTube opened in a new tab.', promoFull: 'Press "PLAY" again to see the full video on YouTube.', promoLocked: 'Locked content. Press "PLAY" again to unlock the video and the [TRACK] name.',
-    formTitle: '[BECOME A MEMBER]', askTitle: '[TO UNLOCK THIS CONTENT YOU NEED TO BE A CARISMA TV MEMBER]', askNeed: 'Already a member?', askYes: 'YES', askNo: 'NO', memberTitle: "[I'M A MEMBER]", formIntro: 'Become part of CARISMA TV to unlock the channels and get access to all member benefits.',
+    formTitle: '[BECOME A MEMBER]', askTitle: '[TO UNLOCK THIS CONTENT YOU NEED TO BE A CARISMA TV MEMBER]', askNeed: 'Already a member?', askYes: 'YES', askNo: 'NO', memberTitle: "[I'M A MEMBER]", formIntro: 'Access to CARISMA TV is for members only. Complete your registration to enter.',
     fName: '[NAME]', fPhone: '[PHONE]', fCountry: '[COUNTRY]', fState: '[STATE]', pick: 'Select', pickCountryFirst: 'Pick country', writeState: 'Type your state',
     consentTxt: 'I agree to receive messages from Zulia by email and SMS', consentLink: 'Privacy notice', privTitle: '[PRIVACY NOTICE]',
     haveAccount: "I'm already a member", backToReg: 'I want to sign up', verifyIntro: 'Enter the email or phone you signed up with.', fContact: '[CONTACT]', phContact: 'email or phone', verifyBtn: 'VERIFY', verifying: 'VERIFYING...',
@@ -1946,7 +1961,8 @@ function makeGlow(cv, edgeSrc) {
   };
 }
 const Glow = makeGlow($('.ns-glow'), 'logo-ctv-edge.png');            // logo de "sin señal"
-const FormGlow = makeGlow($('.f-glow'), 'logo-ctv-mark-edge.png');    // logo del registro
+const FormGlow = makeGlow($('#formLogo + .f-glow'), 'logo-ctv-mark-edge.png');    // logo del registro
+const AskGlow = makeGlow($('#askGlow'), 'logo-ctv-mark-edge.png');               // logo de la pantalla de entrada (¿ya eres miembro?)
 const RelGlow = makeGlow($('.r-glow'), 'logo-ctv-top-edge.png');     // logo del canal 0
 
 let stageTimer = 0;
@@ -1983,12 +1999,6 @@ function albumGo(d) {
     w._t = setTimeout(() => { w.hidden = true; if (cur === here) openExternal(d.url); }, 3000);
   }
 }
-function albumClick() {
-  if (!on) return;
-  Snd.init(); Snd.key(true); setTimeout(() => Snd.key(false), 120);
-  track('track', 'ViewContent', { content_name: 'Album countdown', content_category: 'registro' });
-  albumFlow = { url: ALBUM_URL, ev: 'SalidaSpotify', canal: 'album', sp: true }; openModal();   // siempre pide el registro (los miembros entran con "SÍ" y su correo o teléfono)
-}
 // ya desbloqueado y mostrado una vez: el contador se queda fijo en su canal (también con PLAY)
 const cdOpen = i => isUnlocked(i) || !CHANNELS[i].unlockSrc;   // el contador sale si el video que se ve ya es el completo
 const cdKeep = i => !!CHANNELS[i].countdown && cdOpen(i) && store.get('tv.cd.' + i, false);
@@ -1997,12 +2007,6 @@ const secEl = $('#sec');
 const extLink = (name, url, cls = '') => `<a class="tag rel-btn ext ${cls}${url ? '' : ' pending'}" data-url="${esc(url)}" data-name="${esc(name)}" href="${url ? esc(url) : '#'}" target="_blank" rel="noopener">${esc(name)}</a>`;
 // canal 2: cuervo de espaldas con glitch · canal 3: redes como links de texto
 const CROW = '<div class="crow"><img src="cuervo.png" alt=""></div>';   // foto: Niklas Veenhuis / Unsplash (Unsplash License)
-// cuenta regresiva del drop (canal 2): horas totales, para que se lean las 48 h
-function tickDrop() {   // sin contador: sólo vuelve a dibujar el canal cuando el drop abre o expira
-  if (!secEl.classList.contains('sec-member')) return;
-  if (!secEl.querySelector('.drop-' + dropState())) renderSec();
-}
-setInterval(tickDrop, 1000);
 function renderSec() {
   const pg = !watching && CHANNELS[cur].page;
   pattern.classList.toggle('has-sec', !!pg);
@@ -2013,42 +2017,30 @@ function renderSec() {
   if (pg === 'out') { secEl.innerHTML = '<div class="out" aria-label="CARISMA OUT"><span class="out-l">CARISMA</span><span class="out-l out-2">OUT</span></div>'; return; }
   if (pg === 'album') secEl.innerHTML = `<button type="button" class="cover" id="secCover" aria-label="CARISMA · Zulia"><img src="album-cover.jpg" alt="Carisma · Zulia"></button><div class="drop"><span class="drop-tag">${t('latestRel')}</span><span class="play-hint">${t('playHint')}</span></div>`;
   if (pg === 'gift') secEl.innerHTML = `<span class="tag sel">${t('secGift')}</span><svg class="ico" viewBox="0 0 11 11" aria-hidden="true"><path d="M1 3h9v2H1zM2 5h3v6H2zM6 5h3v6H6zM5 0h1v3H5zM3 1h2v1H3zM6 1h2v1H6zM2 2h1v1H2zM8 2h1v1H8z"/></svg><p class="sec-txt">${t('giftTxt')}</p><div class="sec-links">${extLink(t('giftBtn'), LINKS.gift.url, 'dl')}</div>`;
-  if (pg === 'member') {   // 1. estado de miembro · 2. cuervo · 3. NEW DROP + nombre (amarillo) · 4. reenviar / ya soy miembro
-    const st = dropState();
-    const head = registered ? `<span class="tag ok">${t('secMemberOk')}</span>` : `<button type="button" class="tag sel" id="dropJoin">${t('secMember')}</button>`;   // mismo formato que [YA ERES MIEMBRO], en naranja; abre el registro
-    const ann = `<div class="drop drop-${st}"><span class="drop-tag">${t(st === 'soon' ? 'dropSoon' : st === 'closed' ? 'dropExpired' : 'dropNew')}</span></div>`;
-    const name = `<div class="drop drop-${st}"><span class="drop-name">${DROP.name}</span></div>`;
-    const resend = !registered ? `<button type="button" class="link-btn drop-resend" id="dropHave">${t('haveAccount')}</button>`   // no miembro: entrar con su correo
-      : st === 'open' ? `<button type="button" class="link-btn drop-resend" id="dropResend">${t('dropResend')}</button>` : '';
+  if (pg === 'member') {   // 1. [MIEMBROS] · 2. cuervo · 3. [AVAILABLE] + nombre (amarillo) · 4. [CLAIM]
+    const head = `<span class="tag ok">${t('secMembers')}</span>`;
+    const ann = `<div class="drop"><span class="drop-tag">${t('dropAvail')}</span></div>`;
+    const name = `<div class="drop"><span class="drop-name">${DROP.name}</span></div>`;
+    const resend = `<div class="drop-act"><button type="button" class="tag rel-btn" id="dropClaim">${t('dropClaim')}</button></div>`;   // LISTEN: abre la invitación de Untitled (registro antes si no es miembro)
     secEl.innerHTML = `<div class="drop-id">${head + CROW}</div><div class="drop-block">${ann + name}</div>` + resend;   // tres bloques separados por aire: identidad · drop · reenviar
-    tickDrop();
   }
   if (pg === 'socials') secEl.innerHTML = `<div class="sec-links col soc-t">${LINKS.socials.map(l => extLink(l.name, l.url)).join('')}</div>`;
 }
 // links externos: sin registro, primero el login; con registro, otra pestaña (la web se silencia)
 secEl.addEventListener('click', e => {
-  if (e.target.closest('#dropHave')) { Snd.init(); Snd.click?.(); runAction('join'); return setVerifyMode(true); }   // abre el registro en modo "ya soy miembro"
-  if (e.target.closest('#dropJoin')) { Snd.init(); Snd.click?.(); return runAction('join'); }   // abre el registro
-  if (e.target.closest('#dropResend')) return;   // "Reenviar a mi correo": por ahora no hace nada (después llamará al script de Google)
+  if (e.target.closest('#dropClaim')) { Snd.click?.(); return runAction('claim'); }   // LISTEN: abre la invitación de Untitled
   if (e.target.closest('#secCover')) { Snd.init(); Snd.click?.(); return runAction('album'); }   // la portada hace lo mismo que PLAY
   const a = e.target.closest('a.ext'); if (!a) return;
   e.preventDefault(); Snd.init(); Snd.click?.();
   if (!a.dataset.url) { toast(t('soon')); return; }   // link pendiente
   const d = { url: a.dataset.url, ev: 'Salida' + a.dataset.name.replace(/\W+/g, ''), canal: String(cur), sp: /spotify/i.test(a.dataset.name), link: true };
-  if (!registered) { track('track', 'ViewContent', { content_name: 'Canal ' + cur, content_category: 'registro' }); albumFlow = d; return openModal(); }
   track('trackCustom', d.ev, { canal: d.canal });
   openExternal(d.url);
 });
-// PLAY en canales con acción: álbum → ffm.to (registro antes si no es miembro) · miembros → cuestionario
+// PLAY en canales con acción (el registro ya se hizo al entrar a la web): álbum → ffm.to · miembros → CLAIM
 function runAction(act) {
   Snd.init(); hideHint();
-  if (act === 'join') {
-    track('track', 'ViewContent', { content_name: 'Become a member', content_category: 'registro' });
-    albumFlow = { member: true }; openModal(); $('#askBox').hidden = true; form.hidden = false; setVerifyMode(false);
-    return;
-  }
-  const d = { url: LINKS.ffm, ev: 'SalidaAlbumCarisma', canal: String(cur), sp: false, link: true };
-  if (!registered) { track('track', 'ViewContent', { content_name: 'Canal ' + cur, content_category: 'registro' }); albumFlow = d; return openModal(); }
+  const d = act === 'claim' ? { url: DROP.url, ev: 'ClaimOuttakes', canal: String(cur) } : { url: LINKS.ffm, ev: 'SalidaAlbumCarisma', canal: String(cur) };
   track('trackCustom', d.ev, { canal: d.canal });
   openExternal(d.url);
 }
@@ -2196,7 +2188,7 @@ function zap(sound = true) {
 
 function tune(dir) {
   if (!on) return;
-  if (inIntro) { Snd.error(); navigator.vibrate?.([30, 40, 30]); return; }   // cargando el canal 0: no se puede cambiar de canal
+  if (inIntro || body.classList.contains('gate')) { Snd.error(); navigator.vibrate?.([30, 40, 30]); return; }   // cargando el canal 0 o falta el registro: no se puede cambiar de canal
   if (watching) exitWatch(false, false);   // en PLAY, ATRÁS / SIGUIENTE salen y cambian de canal
   if (albumFlow) { albumFlow = false; closeModal(); }   // registro abierto desde ALBUM COUNT DOWN: se cierra al cambiar de canal
   hideHint();
@@ -2376,7 +2368,6 @@ video.addEventListener('timeupdate', () => {
   const music = e.currentTarget.classList.contains('music');
   if (music) ev = 'SalidaAdelanto';
   const d = { url: e.currentTarget.href, ev, canal: String(cur), sp: sel === '#lnkSP', music };
-  if (!registered) { trackPlay('registro'); albumFlow = d; return openModal(); }   // sin registro: primero el login / registro, luego el link
   track('trackCustom', ev, { canal: d.canal });
   openExternal(d.url);
 }));
@@ -2476,7 +2467,7 @@ function startChAudio(i) {
   const src = CHANNELS[i].audio;
   if (!src || watching) return;
   chAudio.src = src; chAudio.currentTime = 0; chAudio.muted = !soundOn;
-  chAudio.play().catch(() => {});
+  chAudio.play().catch(() => releasePattern());   // el navegador no dejó sonar (sin toque todavía): el canal aparece de inmediato
 }
 function stopChAudio() { chAudio.pause(); }
 function stopIntro() {
@@ -2569,8 +2560,8 @@ selCountry.addEventListener('change', () => {
 setDial(defaultDial, false);
 fillCountries(); fillStates();
 
-function openModal() { setVerifyMode(false); closePrivacy(); form.hidden = true; $('#askBox').hidden = false; $('#modal').hidden = false; body.classList.add('is-modal'); err.textContent = ''; FormGlow.start(); }
-function closeModal() { closePrivacy(); $('#askBox').hidden = true; $('#modal').hidden = true; body.classList.remove('is-modal'); document.activeElement?.blur(); FormGlow.stop(); }
+function openModal() { setVerifyMode(false); closePrivacy(); form.hidden = true; $('#askBox').hidden = false; $('#modal').hidden = false; body.classList.add('is-modal'); err.textContent = ''; FormGlow.start(); AskGlow.start(); }
+function closeModal() { closePrivacy(); $('#askBox').hidden = true; $('#modal').hidden = true; body.classList.remove('is-modal'); document.activeElement?.blur(); FormGlow.stop(); AskGlow.stop(); }
 
 function validate(d) {
   const checks = [
@@ -2617,7 +2608,7 @@ function closePrivacy() { $('#privacyBox').hidden = true; form.hidden = false; }
 function answerAsk(member) { Snd.init(); Snd.click?.(); $('#askBox').hidden = true; form.hidden = false; setVerifyMode(member); if (!member) setTimeout(() => form.elements.name.focus({ preventScroll: true }), 50); }
 $('#askYes').addEventListener('click', () => answerAsk(true));
 $('#askNo').addEventListener('click', () => answerAsk(false));
-function closeForm() { Snd.close(); if (albumFlow) { albumFlow = false; closeModal(); } else exitWatch(true, false); }
+function closeForm() { if (body.classList.contains('gate')) return; Snd.close(); if (albumFlow) { albumFlow = false; closeModal(); } else exitWatch(true, false); }
 $('#askClose').addEventListener('click', closeForm);
 $('#privacy').addEventListener('click', e => { e.preventDefault(); Snd.init(); Snd.click?.(); openPrivacy(); });
 $('#privacyClose').addEventListener('click', () => { Snd.close(); closePrivacy(); });
@@ -2660,6 +2651,8 @@ form.addEventListener('submit', async e => {
 // Registro o verificación exitosa: todos los canales quedan desbloqueados y el formulario se apaga como una tele
 window.addEventListener('carisma:unlocked', () => {
   registered = true;
+  const wasGate = body.classList.contains('gate');
+  body.classList.remove('gate');   // ya puede entrar a la web
   form.reset(); setVerifyMode(false); dialTouched = false; setDial(defaultDial, false); fillStates(); closeDial();
   const m = $('#modal');
   const after = () => {
@@ -2670,6 +2663,7 @@ window.addEventListener('carisma:unlocked', () => {
       else { const w = $('#welcome'); clearTimeout(w._t); w.innerHTML = `<p>${t('welcome')}</p>`; w.hidden = false; w._t = setTimeout(() => { w.hidden = true; }, 3000); }   // HAZTE MIEMBRO
     }
     else if (watching) unlock(cur); else if (on) updateOSD();
+    if (wasGate) { zap(); load(0); }   // recién entra: ahora sí aparece el canal 0
   };
   if (!m.hidden) { Snd.close(); m.classList.add('crt-off'); setTimeout(after, 430); } else after();
 });
@@ -2677,7 +2671,8 @@ window.addEventListener('carisma:unlocked', () => {
 /* ---------- Eventos ---------- */
 // [DO NOT PRESS]: un blip sutil con cada parpadeo (el navegador sólo deja sonar después del primer toque en la página)
 $('#dnp').addEventListener('animationiteration', () => { if (!on && Snd.ctx && Snd.ctx.state === 'running') Snd.blip(); });
-document.addEventListener('pointerdown', () => { if (!on) Snd.init(); }, { once: true, capture: true });
+// el sonido sólo puede arrancar con el primer toque: ahí se enciende el zumbido de la tele
+document.addEventListener('pointerdown', () => { Snd.init(); if (on) Snd.hum(); }, { once: true, capture: true });
 $('#btnPower').addEventListener('click', powerOn);
 // Silenciar / activar todo el sonido de la tele (videos, audio del canal 0, estática de fondo y efectos)
 function setSound(onOff) {
@@ -2761,6 +2756,19 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { pressKey('btnBack'); tune(-1); }
   else if (e.key === 'Enter' || e.key === ' ') { if (!playOff(cur)) pressKey('btnWatch'); watch(); }
 });
+
+// Sin pantalla de inicio: la tele ya está encendida en el canal 0 al abrir la página
+function bootDirect() {
+  on = true; inIntro = false;
+  body.classList.add('is-on', 'boot');
+  cur = 0;
+  setStatic(true);
+  updateOSD();
+  setTimeout(() => body.classList.remove('boot'), 50);
+  if (registered) return load(0);
+  body.classList.add('gate'); albumFlow = { member: true }; openModal();   // no miembro: primero el registro; el canal 0 sale hasta después
+}
+bootDirect();
 
 // Pausa al salir de la pestaña
 document.addEventListener('visibilitychange', () => {
