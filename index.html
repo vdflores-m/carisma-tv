@@ -297,10 +297,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .drop-name{font-size:30px;line-height:.95;letter-spacing:.05em;color:#ffe14d;   /* protagonista: amarillo del anuncio con brillo de foco */
   text-shadow:0 0 2px rgba(255,240,150,.9),0 0 8px rgba(255,210,40,.6),0 0 18px rgba(255,190,0,.3);animation:titleFoco 4s steps(1) infinite}
 .drop-id>.tag:not(.rel-btn){font-size:26px}
-.sec-member{gap:30px!important}   /* aire entre bloques */
+.sec-member{gap:14px!important}   /* mismo aire que el canal 1 (portada → texto) */
 .play-hint{margin-top:4px;font-size:16px;line-height:1;letter-spacing:.06em;color:var(--osd);text-shadow:var(--osd-glow)}   /* canal 1: indicación debajo de [LATEST RELEASE] */
-.drop-id{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
-.drop-block{display:flex;flex-direction:column;align-items:center;gap:8px}
+.drop-id{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.drop-block{display:flex;flex-direction:column;align-items:center;gap:6px}   /* textos juntos, como [LATEST RELEASE] + PRESS PLAY */
+.drop-block .play-hint{margin-top:0}
 .drop-act{display:flex;flex-direction:column;align-items:center;gap:12px}
 .sec .crow{animation:crowGlitch 8s steps(1) infinite}   /* glitch: cortes horizontales y desfase, en escala de grises */
 @keyframes crowGlitch{   /* blanco y negro + contornos gris claro/oscuro desfasados */
@@ -2039,8 +2040,8 @@ function renderSec() {
     const head = `<span class="tag ok">${t('secMembers')}</span>`;
     const ann = `<div class="drop"><span class="drop-tag">${t('dropAvail')}</span></div>`;
     const name = `<div class="drop"><span class="drop-name">${DROP.name}</span></div>`;
-    const resend = `<div class="drop-act"><span class="play-hint">${t('playHint')}</span></div>`;   // PLAY abre la invitación de Untitled
-    secEl.innerHTML = `<div class="drop-id">${head + CROW}</div><div class="drop-block">${ann + name}</div>` + resend;   // tres bloques separados por aire: identidad · drop · reenviar
+    const hint = `<span class="play-hint">${t('playHint')}</span>`;   // PLAY abre la invitación de Untitled
+    secEl.innerHTML = `<div class="drop-id">${head + CROW}</div><div class="drop-block">${ann + name + hint}</div>`;   // dos bloques como el canal 1: imagen · textos   // tres bloques separados por aire: identidad · drop · reenviar
   }
   if (pg === 'socials') secEl.innerHTML = `<div class="sec-links col soc-t">${LINKS.socials.map(l => extLink(l.name, l.url)).join('')}</div>`;
 }
