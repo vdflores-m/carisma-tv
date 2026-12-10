@@ -2800,4 +2800,12 @@ bootDirect();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { video.pause(); Static.stop(); Snd.ctx?.suspend(); }
   else {
-    if (soundOn) Snd.ctx?.resume();   // si est
+    if (soundOn) Snd.ctx?.resume();   // si estaba silenciado, sigue en silencio
+    if (staticLayer.classList.contains('on')) Static.start();
+    if (on && !inIntro && !loading && pattern.hidden) video.play().catch(() => {});
+  }
+});
+
+</script>
+</body>
+</html>
