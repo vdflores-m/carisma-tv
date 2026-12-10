@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
   position:absolute;left:50%;margin-left:calc(var(--sw) / -2);
   width:var(--sw);height:var(--dev-h);top:var(--scr-top);
   display:flex;flex-direction:column;
-  border-radius:26px 26px 18px 18px;overflow:hidden;transform:translateZ(0) scale(var(--k));transform-origin:50% 0;
+  border-radius:26px 26px 18px 18px;overflow:hidden;transform:scale(var(--k));transform-origin:50% 0;   /* sin translateZ: así el celular dibuja los textos al tamaño final (nítidos) en vez de agrandar una imagen */
   box-shadow:0 24px 48px rgba(0,0,0,.85);
 }
 /* la pantalla llega hasta el borde (sin marco negro) */
@@ -381,7 +381,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 /* líneas de barrido */
 #fx{
   position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:repeating-linear-gradient(to bottom,rgba(0,0,0,.38) 0 1px,rgba(0,0,0,0) 1px 3px);
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,.38) 0 var(--sl,1px),rgba(0,0,0,0) var(--sl,1px) var(--sp,3px));   /* líneas alineadas a pixeles reales (sin bandas moradas) */
 }
 
 /* máscara de orillas (vidrio curvo) */
@@ -405,7 +405,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .tag{
   display:inline-block;font-size:26px;line-height:1;letter-spacing:.02em;
   color:var(--osd);text-shadow:var(--osd-glow);white-space:nowrap;
-  filter:blur(.15px);   /* bordes ligeramente suaves, como en un CRT */
+  /* sin filter:blur: en algunos celulares dejaba los textos borrosos; el brillo (text-shadow) ya da el look CRT */
 }
 .tag.sel{
   background:var(--osd-hi);color:var(--osd-ink);text-shadow:0 0 1px rgba(42,12,5,.6);padding:1px 5px 0;
@@ -443,10 +443,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .is-on:not(.is-intro) #btnMute{opacity:1;pointer-events:auto}
 .is-modal #btnMute{opacity:0;pointer-events:none}
 /* mismo color y brillo que el CH del OSD, y texto VOL / OFF para que ambos lados pesen igual */
-#btnMute svg{width:28px;height:24px;overflow:visible;filter:blur(.15px) drop-shadow(0 0 1px rgba(255,170,140,.9)) drop-shadow(0 0 4px rgba(255,120,90,.6)) drop-shadow(0 0 9px rgba(255,95,65,.35))}
+#btnMute svg{width:28px;height:24px;overflow:visible;filter:drop-shadow(0 0 1px rgba(255,170,140,.9)) drop-shadow(0 0 4px rgba(255,120,90,.6)) drop-shadow(0 0 9px rgba(255,95,65,.35))}
 #btnMute path{fill:none;stroke:var(--osd-hi);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #btnMute .spk{fill:var(--osd-hi)}
-#btnMute .mlab{font-family:VT323,ui-monospace,monospace;font-size:36px;line-height:1;letter-spacing:.06em;color:var(--osd-hi);filter:blur(.15px);
+#btnMute .mlab{font-family:VT323,ui-monospace,monospace;font-size:36px;line-height:1;letter-spacing:.06em;color:var(--osd-hi);
   text-shadow:0 0 2px rgba(255,170,140,.9),0 0 8px rgba(255,120,90,.6),0 0 18px rgba(255,95,65,.35)}
 #btnMute .mlab b{font-weight:normal}
 #btnMute .mlab .off,#btnMute.muted .mlab .on{display:none}
@@ -993,13 +993,10 @@ body:not(.desk) .term.ask .term-head .tag.sel{font-size:18px}
 /* ---------- Registro con el look de la pantalla: fondo azul de señal, campos de línea y botones OSD ---------- */
 #modal{background:radial-gradient(90% 55% at 50% 50%,rgb(36,66,142),rgb(15,30,80) 58%,rgb(5,9,28) 100%)}
 #modal::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;   /* líneas de barrido */
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
-/* tele vieja: esquinas oscurecidas, barra de luz que baja despacio y ligero parpadeo del fósforo */
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 var(--sl,1px),transparent var(--sl,1px) var(--sp,3px))}
+/* tele vieja: esquinas oscurecidas (sin la barra de luz que bajaba: en celular se veía como una línea morada) */
 #modal::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:radial-gradient(120% 90% at 50% 50%,transparent 66%,rgba(0,0,0,.38) 100%),
-    linear-gradient(180deg,transparent 40%,rgba(190,210,255,.05) 48%,rgba(190,210,255,.07) 50%,transparent 58%) 0 0/100% 250% no-repeat;
-  animation:formRoll 6s linear infinite}
-@keyframes formRoll{from{background-position:0 0,0 140%}to{background-position:0 0,0 -40%}}
+  background:radial-gradient(120% 90% at 50% 50%,transparent 66%,rgba(0,0,0,.38) 100%)}
 .term{animation:formFlicker 3.2s steps(1) infinite}
 @keyframes formFlicker{0%,100%{opacity:1}31%{opacity:.93}32%{opacity:1}67%{opacity:.96}68%{opacity:1;transform:translateX(.6px)}69%{transform:none}}
 /* textos con brillo de fósforo y leve desfase rojo/azul, como una pantalla de tubo */
@@ -1042,6 +1039,34 @@ body:not(.desk) .term.ask .term-head .tag.sel{font-size:18px}
 .ask-btns{grid-template-columns:repeat(2,120px);justify-content:center}
 .term.ask .term-head{justify-content:center}
 .term.ask .term-head .tag,.term.ask .ask-need{text-align:center}   /* pantalla de entrada: todo al centro, alineado con los botones */
+
+/* ===== Registro en dos pasos + letra más grande en el inicio y el registro ===== */
+#reg:not(.verify)[data-step="1"] .s2,#reg:not(.verify)[data-step="2"] .s1{display:none!important}
+.term .step-n{font-size:16px!important;letter-spacing:.12em;color:var(--osd);text-shadow:var(--osd-glow);opacity:.75}
+.form-logo .f-wrap,.form-logo img{height:27px}
+.term-head .tag{font-size:27px}
+.term{gap:9px}
+.term:not(.verify):not(.ask){gap:13px}
+.term p{font-size:18px;line-height:1.1}
+.term label > span:first-child,.term .lbl > span:first-child{font-size:19px}
+.term label,.term .lbl{grid-template-columns:104px minmax(0,1fr)}
+.term input:not([type=checkbox]),.term select,.dial{height:38px}
+.term input:not([type=checkbox]),.term select{font-size:22px}
+.dial b{font-size:20px}
+.term label.chk{font-size:17px}
+.chk input{width:22px;height:22px}
+.term .key,.term.verify .key,.term.ask .key{height:42px;font-size:21px;min-width:150px}
+.ask-btns{grid-template-columns:repeat(2,150px);column-gap:16px}
+.link-btn{font-size:18px}
+.term.ask p.ask-need{font-size:23px}
+.term.ask p{font-size:20px}
+/* el título de la entrada sigue en 2 renglones: en celular la caja usa todo el ancho */
+body:not(.desk) .term.ask{max-width:none;padding-left:12px;padding-right:12px}
+body:not(.desk) .term.ask .term-head .tag.sel{font-size:19px}
+.desk .term.ask .term-head .tag.sel{font-size:22px}
+.desk .term.ask{max-width:470px}
+/* canales: textos 20% más grandes (las imágenes quedan igual) */
+#pattern .jump,.sec .tag,.sec .drop-tag,.sec .drop-name,.sec .play-hint{zoom:1.2}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -1182,14 +1207,16 @@ src="https://www.facebook.com/tr?id=1225405526404317&ev=PageView&noscript=1"
         <span class="tag sel" data-i18n="formTitle">[HAZTE MIEMBRO]</span>
         <button type="button" class="tag" id="btnClose" aria-label="Cerrar" data-i18n-aria="aClose">[X]</button>
       </div>
-      <p class="reg-only" data-i18n="formIntro">El acceso a CARISMA TV es exclusivo para miembros. Completa tu registro para entrar.</p>
-      <label class="reg-only"><span data-i18n="fName">[NOMBRE]</span><input name="name" autocomplete="name" data-i18n-ph="phName" required></label>
-      <label class="reg-only"><span data-i18n="fEmail">[CORREO]</span><input name="email" type="email" inputmode="email" autocomplete="email" data-i18n-ph="phEmail" required></label>
-      <div class="row2 reg-only">
+      <p class="reg-only step-n" id="stepN" data-i18n="step1">[PASO 1/2]</p>
+      <p class="reg-only s1" data-i18n="formIntro">El acceso a CARISMA TV es exclusivo para miembros. Completa tu registro para entrar.</p>
+      <label class="reg-only s1"><span data-i18n="fName">[NOMBRE]</span><input name="name" autocomplete="name" data-i18n-ph="phName" required></label>
+      <label class="reg-only s1"><span data-i18n="fEmail">[CORREO]</span><input name="email" type="email" inputmode="email" autocomplete="email" data-i18n-ph="phEmail" required></label>
+      <div class="row2 reg-only s1">
         <label><span data-i18n="fCountry">[PAÍS]</span><select name="country" id="selCountry" required></select></label>
         <label><span data-i18n="fState">[ESTADO]</span><select name="state" id="selState" required disabled></select><input name="stateText" id="txtState" hidden></label>
       </div>
-      <div class="lbl reg-only"><span id="phoneLbl" data-i18n="fPhone">[TELÉFONO]</span>
+      <p class="reg-only s2" data-i18n="formIntro2">Último paso: ¿cómo te contactamos?</p>
+      <div class="lbl reg-only s2"><span id="phoneLbl" data-i18n="fPhone">[TELÉFONO]</span>
         <span class="phone">
           <button type="button" class="dial" id="dialBtn" aria-haspopup="listbox" aria-label="Lada" data-i18n-aria="aDial"><b id="dialShow">🇲🇽 +52</b></button>
           <input type="hidden" name="dial" id="selDial">
@@ -1201,14 +1228,15 @@ src="https://www.facebook.com/tr?id=1225405526404317&ev=PageView&noscript=1"
           </span>
         </span>
       </div>
-      <label class="reg-only"><span>[INSTAGRAM]</span><span class="ig"><i>@</i><input name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" data-i18n-ph="phIg" required></span></label>
-      <label class="reg-only chk"><input type="checkbox" name="consent"><span><span data-i18n="consentTxt">Acepto recibir mensajes de Zulia por correo y SMS</span> · <a id="privacy" href="#" data-i18n="consentLink">Aviso de privacidad</a></span></label>
+      <label class="reg-only s2"><span>[INSTAGRAM]</span><span class="ig"><i>@</i><input name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" data-i18n-ph="phIg" required></span></label>
+      <label class="reg-only chk s2"><input type="checkbox" name="consent"><span><span data-i18n="consentTxt">Acepto recibir mensajes de Zulia por correo y SMS</span> · <a id="privacy" href="#" data-i18n="consentLink">Aviso de privacidad</a></span></label>
       <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">   <!-- honeypot: invisible, debe quedar vacío -->
       <p class="err" id="err"></p>
       <p class="ver-only" data-i18n="verifyIntro">Escribe el correo o teléfono con el que te registraste.</p>
       <label class="ver-only"><span data-i18n="fContact">[CONTACTO]</span><input name="contact" id="verifyInput" autocomplete="email" autocapitalize="none" spellcheck="false" data-i18n-ph="phContact"></label>
       <button class="key" type="submit" id="btnSubmit"><span data-i18n="unlockBtn">DESBLOQUEAR</span></button>
-      <button type="button" class="link-btn reg-only" id="toVerify" data-i18n="haveAccount">Ya soy miembro</button>
+      <button type="button" class="link-btn reg-only s1" id="toVerify" data-i18n="haveAccount">Ya soy miembro</button>
+      <button type="button" class="link-btn reg-only s2" id="toStep1" data-i18n="stepBack">◂ Atrás</button>
       <button type="button" class="link-btn ver-only" id="toRegister" data-i18n="backToReg">Quiero registrarme</button>
     </form>
   </div>
@@ -1250,9 +1278,15 @@ src="https://www.facebook.com/tr?id=1225405526404317&ev=PageView&noscript=1"
   const probe = document.createElement('div');
   probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
   document.body.appendChild(probe);
+  let lastW = 0;
+  const typing = () => { const a = document.activeElement; return !!a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable); };
   function fitStage() {
     const cs = getComputedStyle(probe), st = parseFloat(cs.paddingTop) || 0, sb = parseFloat(cs.paddingBottom) || 0;
     const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
+    // teclado abierto: solo cambia la altura → no reescalar (si no, toda la tele se encoge al escribir)
+    if (vw === lastW && typing()) return;
+    lastW = vw;
+    document.documentElement.style.setProperty('--vh', vh + 'px');   // altura fija en px: tampoco se mueve con el teclado
     const avail = vh - st - sb - 10;
     // desktop (ventana horizontal con mouse): aparato más ancho, pantalla casi cuadrada como una tele; celular: igual que siempre (9:16)
     const desk = vw > vh && vw >= 900 && matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -1261,12 +1295,17 @@ src="https://www.facebook.com/tr?id=1225405526404317&ev=PageView&noscript=1"
     document.body.classList.toggle('desk', desk);
     const k = Math.max(.3, Math.min((vw - 20) / sw, avail / 640));
     document.documentElement.style.setProperty('--k', k.toFixed(4));
+    // líneas de barrido: grosor y separación en pixeles reales de la pantalla; si no, al escalar se forman bandas (líneas moradas)
+    const dp = k * (devicePixelRatio || 1), u = 1 / dp;
+    document.documentElement.style.setProperty('--sl', (Math.max(1, Math.round(dp)) * u).toFixed(4) + 'px');
+    document.documentElement.style.setProperty('--sp', (Math.max(2, Math.round(3 * dp)) * u).toFixed(4) + 'px');
     // si sobra altura (celulares), la pantalla se estira para llenarla
     document.documentElement.style.setProperty('--dev-h', (desk ? 640 : Math.max(640, avail / k)).toFixed(1) + 'px');
   }
   fitStage();
   addEventListener('resize', fitStage);
   visualViewport?.addEventListener('resize', fitStage);
+  document.addEventListener('focusout', () => setTimeout(() => { if (!typing()) fitStage(); }, 350));   // al cerrar el teclado, vuelve a ajustar
 })();
 </script>
 <script src="data/regiones.js"></script>
@@ -1367,7 +1406,7 @@ const I18N = {
   es: {
     pageTitle: 'CARISMA TV · Zulia', pageDesc: 'Enciende CARISMA TV, la televisión de Zulia: cambia de canal, desbloquea contenido exclusivo y sé parte de la comunidad.',
     kBack: 'ATRÁS', kWatch: 'PLAY', kNext: 'SIGUIENTE',
-    channel: 'CANAL', locked: '[BLOQUEADO]', unlocked: '[DESBLOQUEADO]', unlockBtn: 'DESBLOQUEAR',
+    channel: 'CANAL', locked: '[BLOQUEADO]', unlocked: '[DESBLOQUEADO]', unlockBtn: 'DESBLOQUEAR', nextBtn: 'SIGUIENTE', step1: '[PASO 1/2]', step2: '[PASO 2/2]', stepBack: '◂ Atrás', formIntro2: 'Último paso: ¿cómo te contactamos?',
     fEmail: '[CORREO]', phName: 'Tu nombre', phEmail: 'tu@correo.com', phPhone: '5512345678', aDial: 'Lada del país', eDial: 'Selecciona la lada', phIg: 'tuusuario', phDialQ: 'Buscar país o clave',
     aExit: 'Salir', aMute: 'Silenciar / activar sonido', aClose: 'Cerrar', aPower: 'Encender', aLang: 'Idioma', aBack: 'Canal anterior', aWatch: 'Reproducir contenido', aNext: 'Canal siguiente',
     dnp: '[NO PRESIONAR]', searching: '[CONECTANDO...]', noSignal: '[SEÑAL DÉBIL]', promoWatch: 'VER', promoClose: 'CERRAR', latest: 'ÚLTIMO LANZAMIENTO', newUpdate: 'NUEVO LANZAMIENTO', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ÁLBUM', navMembers: 'MIEMBROS CTV', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'HAZTE MIEMBRO', navSocials: 'REDES', secAlbum: '[ÁLBUM]', secGift: '[GIFT]', secMember: '[HAZTE MIEMBRO]', secMemberOk: '[YA ERES MIEMBRO]', dropAvail: '[DISPONIBLE]', dropName: 'CARISMA DESCARTES', dropClaim: 'LISTEN', secMembers: '[MIEMBROS]', latestRel: '[ÚLTIMO LANZAMIENTO]', playHint: 'PRESIONA PLAY PARA ESCUCHAR', secSocials: '[REDES]', outNow: '[OUT NOW]', giftTxt: 'Un regalo exclusivo para los miembros de CARISMA TV.', giftBtn: 'DESCARGAR REGALO', memberTxt: 'Desbloquea contenido exclusivo y los beneficios de miembro de CARISMA TV.', memberBtn: 'UNIRME', memberOkTxt: 'Ya tienes acceso a todo el contenido de CARISMA TV.', welcomeLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link…', welcomeOpenedLink: 'Bienvenido, eres miembro de CARISMA TV. Abrimos el link en otra pestaña.', welcomeSP: 'Bienvenido, eres miembro de CARISMA TV. Te llevamos a Spotify…', welcomeOpenedSP: 'Bienvenido, eres miembro de CARISMA TV. Abrimos Spotify en otra pestaña.', msgEp1Pre: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp1Save: 'Clip de “CARISMA TV Ep. 1”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgEp2Pre: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para hacer pre-save de la canción o ver el contenido completo.', msgEp2Save: 'Clip de “CARISMA TV Ep. 2”|Presiona PLAY de nuevo para guardar la canción o ver el contenido completo.', msgSnippet: 'CANCIÓN INÉDITA|Presiona PLAY de nuevo para descargar el adelanto o hacer pre-save del álbum.', welcomeMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', welcomeOpenedMusic: 'Bienvenido, eres miembro de CARISMA TV. Descargando el adelanto…', snippet: 'ADELANTO', msgMV: 'Clip del Video Oficial|Presiona PLAY de nuevo para guardar la canción o ver el video oficial.', cdD: 'DÍAS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEG', cdDone: '[OUT NOW]',
@@ -1383,7 +1422,7 @@ const I18N = {
   en: {
     pageTitle: 'CARISMA TV · Zulia', pageDesc: "Turn on CARISMA TV, Zulia's television: switch channels, unlock exclusive content and join the community.",
     kBack: 'BACK', kWatch: 'PLAY', kNext: 'NEXT',
-    channel: 'CHANNEL', locked: '[LOCKED]', unlocked: '[UNLOCKED]', unlockBtn: 'UNLOCK',
+    channel: 'CHANNEL', locked: '[LOCKED]', unlocked: '[UNLOCKED]', unlockBtn: 'UNLOCK', nextBtn: 'NEXT', step1: '[STEP 1/2]', step2: '[STEP 2/2]', stepBack: '◂ Back', formIntro2: 'Last step: how can we reach you?',
     fEmail: '[EMAIL]', phName: 'Your name', phEmail: 'you@email.com', phPhone: '5551234567', aDial: 'Country code', eDial: 'Select a country code', phIg: 'yourhandle', phDialQ: 'Search country or code',
     aExit: 'Exit', aMute: 'Mute / unmute', aClose: 'Close', aPower: 'Power', aLang: 'Language', aBack: 'Previous channel', aWatch: 'Play content', aNext: 'Next channel',
     dnp: '[DO NOT PRESS]', searching: '[CONNECTING...]', noSignal: '[WEAK SIGNAL]', promoWatch: 'WATCH', promoClose: 'CLOSE', latest: 'LATEST RELEASE', newUpdate: 'NEW RELEASE', albumCd: 'ALBUM COUNT DOWN', navAlbum: 'ALBUM', navMembers: 'CTV MEMBERS', navCarismaAlbum: 'CARISMA ALBUM', navGift: 'GIFT', navMember: 'BECOME A MEMBER', navSocials: 'SOCIALS', secAlbum: '[ALBUM]', secGift: '[GIFT]', secMember: '[BECOME A MEMBER]', secMemberOk: '[YOU ARE A MEMBER]', dropAvail: '[AVAILABLE]', dropName: 'CARISMA OUTTAKES', dropClaim: 'LISTEN', secMembers: '[MEMBERS]', latestRel: '[LATEST RELEASE]', playHint: 'PRESS PLAY TO LISTEN', secSocials: '[SOCIALS]', outNow: '[OUT NOW]', giftTxt: 'An exclusive gift for CARISMA TV members.', giftBtn: 'DOWNLOAD GIFT', memberTxt: 'Unlock exclusive content and all CARISMA TV member benefits.', memberBtn: 'JOIN', memberOkTxt: 'You already have access to all CARISMA TV content.', welcomeLink: 'Welcome, you are a CARISMA TV member. Opening the link…', welcomeOpenedLink: 'Welcome, you are a CARISMA TV member. The link opened in a new tab.', welcomeSP: 'Welcome, you are a CARISMA TV member. Taking you to Spotify…', welcomeOpenedSP: 'Welcome, you are a CARISMA TV member. Spotify opened in a new tab.', msgEp1Pre: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to pre-save song or watch full content.', msgEp1Save: 'Clip from “CARISMA TV Ep. 1”|Press PLAY again to save song or watch full content.', msgEp2Pre: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to pre-save song or watch full content.', msgEp2Save: 'Clip from “CARISMA TV Ep. 2”|Press PLAY again to save song or watch full content.', msgSnippet: 'UNRELEASED SONG|Press PLAY again to download the preview or pre-save the album.', welcomeMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', welcomeOpenedMusic: 'Welcome, you are a CARISMA TV member. Downloading the preview…', snippet: 'PREVIEW', msgMV: 'Clip from Official Video|Press PLAY again to save song or watch the official video.', cdD: 'DAYS', cdH: 'HRS', cdM: 'MIN', cdS: 'SEC', cdDone: '[OUT NOW]',
@@ -2589,8 +2628,8 @@ fillCountries(); fillStates();
 function openModal() { setVerifyMode(false); closePrivacy(); form.hidden = true; $('#askBox').hidden = false; $('#modal').hidden = false; body.classList.add('is-modal'); err.textContent = ''; FormGlow.start(); AskGlow.start(); }
 function closeModal() { closePrivacy(); $('#askBox').hidden = true; $('#modal').hidden = true; body.classList.remove('is-modal'); document.activeElement?.blur(); FormGlow.stop(); AskGlow.stop(); }
 
-function validate(d) {
-  const checks = [
+function validate(d, keys) {
+  let checks = [
     ['name', d.name.trim().length >= 2, t('eName')],
     ['email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim()), t('eEmail')],
     ['dial', !!d.dial, t('eDial')],
@@ -2602,6 +2641,7 @@ function validate(d) {
       : ['stateText', (d.stateText || '').trim().length >= 2, t('eState')],
     ['consent', d.consent === 'on', t('eConsent')],
   ];
+  if (keys) checks = checks.filter(c => keys.includes(c[0]));   // registro en dos pasos: solo los campos del paso
   form.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
   form.querySelector('.dial').classList.remove('bad');
   for (const [k, ok, msg] of checks) {
@@ -2618,13 +2658,23 @@ function fullPhone(raw) {
   const num = v.replace(/\D/g, '').replace(/^0+/, '');
   return `+${PAISES_TEL[selDial.value || defaultDial][0]}${num}`;
 }
+// registro en dos pasos: 1) nombre, correo, país, estado · 2) teléfono, Instagram, aviso → DESBLOQUEAR
+const STEP1 = ['name', 'email', 'country', 'state', 'stateText'];
+let regStep = 1;
+function setStep(n) {
+  regStep = n; form.dataset.step = n; err.textContent = '';
+  const sn = $('#stepN'); sn.dataset.i18n = 'step' + n; sn.textContent = t(sn.dataset.i18n);
+  if (!verifyMode) { const sp = $('#btnSubmit span'); sp.dataset.i18n = n === 1 ? 'nextBtn' : 'unlockBtn'; sp.textContent = t(sp.dataset.i18n); }
+}
+$('#toStep1').addEventListener('click', () => { Snd.init(); Snd.click?.(); setStep(1); });
 // modo "¿Ya te registraste?"
 let verifyMode = false;
 function setVerifyMode(v) {
   verifyMode = v; form.classList.toggle('verify', v); err.textContent = '';
   const ttl = form.querySelector('[data-i18n="formTitle"], [data-i18n="memberTitle"]');   // título según el modo
   ttl.dataset.i18n = v ? 'memberTitle' : 'formTitle'; ttl.textContent = t(ttl.dataset.i18n);
-  $('#btnSubmit span').textContent = t(v ? 'verifyBtn' : 'unlockBtn');
+  const sp = $('#btnSubmit span'); sp.dataset.i18n = v ? 'verifyBtn' : 'unlockBtn'; sp.textContent = t(sp.dataset.i18n);
+  if (!v) setStep(1);
   if (v) setTimeout(() => $('#verifyInput').focus(), 50);
 }
 // aviso de privacidad: reemplaza al formulario mientras está abierto (lo escrito no se pierde)
@@ -2658,6 +2708,11 @@ form.addEventListener('submit', async e => {
     return;   // si existe, el módulo dispara 'carisma:unlocked'
   }
   d.consent = d.consent || '';
+  if (regStep === 1) {   // paso 1 completo → paso 2
+    const m1 = validate(d, STEP1);
+    if (m1) { err.textContent = `[ERROR] ${m1}`; Snd.error(); return; }
+    Snd.click?.(); setStep(2); setTimeout(() => form.elements.phone.focus({ preventScroll: true }), 50); return;
+  }
   const msg = validate(d);
   if (msg) { err.textContent = `[ERROR] ${msg}`; Snd.error(); return; }
   btn.disabled = true; label.innerHTML = `<i class="spin"></i>${t('sending')}`; err.textContent = '';
